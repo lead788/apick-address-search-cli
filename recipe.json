@@ -1,0 +1,72 @@
+{
+  "id": "apick-address-search-cli",
+  "bin": "address-search-cli",
+  "title": "도로명주소 검색기",
+  "description": "검색어로 도로명·지번 주소와 우편번호를 찾아 목록으로 출력합니다. 폼 입력 보조·콜센터 주소 확인용.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/search_juso",
+      "params": {
+        "juso": "{input}",
+        "page": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "도로명주소",
+      "path": [
+        "roadAddr"
+      ]
+    },
+    {
+      "name": "지번주소",
+      "path": [
+        "jibunAddr"
+      ]
+    },
+    {
+      "name": "우편번호",
+      "path": [
+        "zipNo"
+      ]
+    },
+    {
+      "name": "건물명",
+      "path": [
+        "bdNm"
+      ]
+    },
+    {
+      "name": "시군구",
+      "path": [
+        "sggNm"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "result"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "시군구",
+      "title": "시군구별"
+    }
+  ]
+}
